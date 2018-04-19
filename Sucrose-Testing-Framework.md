@@ -19,13 +19,13 @@ Test folder location: `/sucrose/test/`
 
 * Data files: `./test/files/`
 * Text target fixtures: `./test/fixtures/`  
-** Instrumented Sucrose source: `./fixtures/build/`
+  * Instrumented Sucrose source: `./fixtures/build/`
 * Harnesses libraries: `./test/lib/`
 * Test specifications: `./test/specs/`  
-** Data transform tests: `./specs/data/`  
-** DOM tests: `./specs/dom/`  
-** Integration tests: `./specs/int/`  
-** Unit tests: `./specs/unit/`  
+  * Data transform tests: `./specs/data/`  
+  * DOM tests: `./specs/dom/`  
+  * Integration tests: `./specs/int/`  
+  * Unit tests: `./specs/unit/`  
 
 ## Running Tests
 ### NPM Scripts
@@ -39,7 +39,7 @@ Tracking which lines of library code are executed during a full run of testing i
 Because the unit and DOM tests are executing in a node environment, Istanbul is able to share the same temporary coverage data file under `./.coverage/`. However, because the integration tests are executed in isolated Nightmare browser contexts, the `coverage.js` harness script included in all integration tests handles writing the coverage data to the temporary folder. The nyc reporting tool is then able to merge all the temporary files into one unified report because they all share the same instrumented `sucrose.js` file in the `./test/fixtures/build/` folder.
 
 ## Travis-ci Integration
-A continous integration service provides a few processes that all modern open source projects should support. First is a way for any pull requests against the Github repository to have a complete run of all tests pass before they are merged. Second it is helpful to show on the repository home page the status of all tests. The sucrose repository is now set up to use the Travis-ci service. When Travis-ci detects a new PR, it will create a new execution environment and run the `npm install` script. The `.travis.yml` file defines three npm scripts to run for each pull request: npm run instrument to run before the tests, `npm run cover-all` (instead of the default `npm test`), and then `npm run report-coverage` which uploads the raw Instanbul code coverage data to the code coverage reporting service codecov.io  after all tests are complete. The test pass/fail badge is now displayed on the Sucrose Github repository.
+A continous integration service provides a few processes that all modern open source projects should support. First is a way for any pull requests against the Github repository to have a complete run of all tests pass before they are merged. Second it is helpful to show on the repository home page the status of all tests. The sucrose repository is now set up to use the [Travis-ci](https://travis-ci.org/sugarcrm/sucrose) service. When Travis-ci detects a new PR, it will create a new execution environment and run the `npm install` script. The `.travis.yml` file defines three npm scripts to run for each pull request: npm run instrument to run before the tests, `npm run cover-all` (instead of the default `npm test`), and then `npm run report-coverage` which uploads the raw Instanbul code coverage data to the code coverage reporting service codecov.io  after all tests are complete. The test pass/fail badge is now displayed on the Sucrose Github repository.
 
 ### Codecov.io Integration
 As new code contributions are offered as pull requests against the Github repository, it is import that the overall code coverage does not decrease. Over time the percentage of code in the Sucrose library should increase to 100%. Sucrose is now set up to use the [codecov.io](http://codecov.io) coverage reporting service provides the ability to monitor the progress or regression towards complete code coverage by storing the codecov report data from each PR test run. A badge on the Sucrose Github repository shows the current percentage of code coverage.
